@@ -1,0 +1,3 @@
+Sharp increase in response time for /payments/create (up to 5-7 seconds).
+DB dashboards show high CPU and many long-running queries from reporting-service.
+Some customers receive 504 Gateway Timeout from api-gateway.

@@ -1,0 +1,3 @@
+Customers report that they cannot pay by card. In payment-service logs we see
+massive timeouts when calling the PayGate provider. The issue started around
+12:05 UTC. No other metric anomalies were noticed.

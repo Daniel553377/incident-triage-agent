@@ -1,0 +1,10 @@
+spring:
+  main:
+    banner-mode: "off"
+    web-application-type: none
+
+# Triage pipeline settings (overridable via environment variables).
+triage:
+  llm-agent-url: ${LLM_AGENT_URL:http://llm-agent:8080}
+  max-retries: ${TRIAGE_MAX_RETRIES:2}
+  timeout-seconds: ${TRIAGE_TIMEOUT_SECONDS:60}

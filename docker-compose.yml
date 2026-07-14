@@ -1,0 +1,55 @@
+# Incident Triage — two services.
+#   llm-agent    : Spring Boot HTTP service wrapping Anthropic Claude (holds the API key).
+#   orchestrator : one-shot CLI pipeline that calls llm-agent over the internal network.
+#
+# Deploy ordering is enforced: the orchestrator only starts once llm-agent is HEALTHY
+# (depends_on + healthcheck). The API key is provided to llm-agent ONLY, as a file-based
+# Docker secret (falls back to the ANTHROPIC_API_KEY env var from .env).
+
+services:
+  llm-agent:
+    build:
+      context: .
+      dockerfile: llm-agent/Dockerfile
+    image: triage-llm-agent
+    environment:
+      # Preferred: mounted secret file. Fallback: ANTHROPIC_API_KEY from .env (may be empty).
+      ANTHROPIC_API_KEY_FILE: /run/secrets/anthropic_api_key
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TRIAGE_MODEL: ${TRIAGE_MODEL:-claude-opus-4-8}
+      TRIAGE_EFFORT: ${TRIAGE_EFFORT:-medium}
+      TRIAGE_STRICT_SCHEMA: ${TRIAGE_STRICT_SCHEMA:-false}
+    secrets:
+      - anthropic_api_key
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    networks:
+      - triage-net
+
+  orchestrator:
+    build:
+      context: .
+      dockerfile: orchestrator/Dockerfile
+    image: triage-orchestrator
+    depends_on:
+      llm-agent:
+        condition: service_healthy   # << deploy ordering: wait for llm-agent health
+    environment:
+      LLM_AGENT_URL: http://llm-agent:8080
+      TRIAGE_MAX_RETRIES: ${TRIAGE_MAX_RETRIES:-2}
+    volumes:
+      - ./samples:/app/samples:ro
+    networks:
+      - triage-net
+
+secrets:
+  anthropic_api_key:
+    file: ./secrets/anthropic_api_key.txt
+
+networks:
+  triage-net:
+    driver: bridge

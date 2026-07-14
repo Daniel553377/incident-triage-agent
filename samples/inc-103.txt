@@ -1,0 +1,3 @@
+Users do not receive top-up confirmation e-mails. Money is credited
+successfully, balances are correct. In notification-service logs there are
+intermittent connection errors to the SMTP provider.
