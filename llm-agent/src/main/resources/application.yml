@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  main:
+    banner-mode: "off"
+
+# Actuator exposes GET /actuator/health for the docker-compose healthcheck.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+# Triage generation settings (overridable via environment variables).
+triage:
+  model: ${TRIAGE_MODEL:claude-opus-4-8}
+  effort: ${TRIAGE_EFFORT:medium}
+  strict-schema: ${TRIAGE_STRICT_SCHEMA:false}

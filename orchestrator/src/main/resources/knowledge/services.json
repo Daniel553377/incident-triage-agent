@@ -1,0 +1,35 @@
+{
+  "services": [
+    {
+      "name": "api-gateway",
+      "description": "Receives external HTTP requests from clients and routes them to internal services."
+    },
+    {
+      "name": "auth-service",
+      "description": "Authentication and token issuance."
+    },
+    {
+      "name": "payment-service",
+      "description": "Creation and processing of payment transactions. Calls external providers (e.g. PayGate)."
+    },
+    {
+      "name": "billing-service",
+      "description": "Balance management and invoicing."
+    },
+    {
+      "name": "notification-service",
+      "description": "Sending e-mail and SMS notifications via external SMTP/SMS providers."
+    },
+    {
+      "name": "reporting-service",
+      "description": "Generating reports and exporting data with long analytical queries."
+    }
+  ],
+  "notes": [
+    "All services write logs to a centralized log storage (ELK).",
+    "The main database is PostgreSQL, with separate instances for payment-service and billing-service.",
+    "Payments often experience external provider errors (timeout, 5xx, invalid credentials).",
+    "notification-service may degrade when external SMTP/SMS providers have issues.",
+    "reporting-service puts extra load on the DB with long analytical queries."
+  ]
+}

@@ -1,0 +1,20 @@
+# Build output
+target/
+*.class
+
+# Secrets & local config — NEVER commit these
+.env
+secrets/*
+!secrets/.gitkeep
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+Thumbs.db
+.DS_Store

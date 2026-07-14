@@ -1,0 +1,6 @@
+Since about 03:20 UTC, mobile-app users intermittently see "payment failed" on
+checkout, and a few also report that top-up confirmation SMS never arrive.
+api-gateway shows a mild uptick in 502 responses. payment-service latency looks
+roughly normal and auth-service is healthy. The spike overlaps with the nightly
+reporting window, and DB CPU is elevated. Signals are mixed and no single service
+is obviously down.
